@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'me.mantice'
+version = "${versionMajor}.${versionMinor}.${versionPatch}"
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+
+    // Spigot
+    maven {
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+        content {
+            includeGroup 'org.bukkit'
+            includeGroup 'org.spigotmc'
+        }
+    }
+
+    maven { url = 'https://oss.sonatype.org/content/repositories/snapshots' }
+
+    // MythBoard API
+    maven { url = 'https://jitpack.io'}
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    // Spigot
+    compileOnly "org.spigotmc:spigot-api:$versionSpigot"
+
+    // MythBoard API
+    compileOnly "com.github.DeOpping:MythBoardAPI:$mythboardApiVersion"
+}
+
+test {
+    useJUnitPlatform()
+}
